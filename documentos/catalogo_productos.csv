@@ -1,0 +1,11 @@
+id,nombre,categoria,precio_gs,stock,descripcion
+1,Auriculares Bluetooth XZ200,Electrónica,180000,25,"Auriculares inalámbricos con cancelación de ruido y batería de 20 horas"
+2,Mochila Urbana Antirrobo,Accesorios,150000,40,"Mochila resistente al agua con compartimento acolchado para laptop de 15 pulgadas"
+3,Smartwatch FitPro 3,Electrónica,350000,15,"Reloj inteligente con monitor de ritmo cardíaco, GPS y resistencia al agua IP68"
+4,Zapatillas Running Aire,Calzado,280000,30,"Zapatillas deportivas livianas con suela de espuma amortiguada"
+5,Cafetera Espresso Compacta,Hogar,420000,10,"Cafetera eléctrica de 15 bares de presión con espumador de leche integrado"
+6,Lámpara LED Escritorio,Hogar,95000,50,"Lámpara regulable con 3 niveles de intensidad y puerto USB para carga"
+7,Mouse Gamer RGB Pro,Electrónica,120000,35,"Mouse óptico de alta precisión con iluminación RGB configurable"
+8,Termo Acero Inoxidable 1L,Accesorios,65000,60,"Termo que mantiene la temperatura hasta 12 horas, libre de BPA"
+9,Silla de Escritorio Ergonómica,Hogar,650000,8,"Silla ajustable en altura con soporte lumbar y reposabrazos acolchados"
+10,Cámara de Seguridad WiFi,Electrónica,230000,20,"Cámara con visión nocturna, detección de movimiento y app móvil"
