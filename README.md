@@ -139,6 +139,7 @@ nyx-agente/
 ## 🔗 Enlaces
 
 - **Repositorio:** https://github.com/aradmrzzz/nyx-agente
+- **Demo en vivo:** https://nyx-agente.streamlit.app/
 
 ---
 *Proyecto desarrollado como parte del Challenge AlurAgente de Oracle Next Education.*
