@@ -98,7 +98,18 @@ def generar_respuesta(pregunta, historial=None):
     fuente que se usaron como contexto (sin repetidos, en orden de relevancia).
     """
     indice, chunks = cargar_indice()
-    fragmentos = buscar_fragmentos_relevantes(pregunta, indice, chunks)
+
+    # Para preguntas de seguimiento ("¿y cuánto stock hay?"), la pregunta sola
+    # suele ser demasiado genérica para la búsqueda semántica. Se combina con
+    # el mensaje anterior del usuario (si existe) solo para buscar en el
+    # índice, sin alterar la pregunta original que se le muestra al modelo.
+    consulta_busqueda = pregunta
+    if historial:
+        mensajes_usuario_previos = [m["content"] for m in historial if m["role"] == "user"]
+        if mensajes_usuario_previos:
+            consulta_busqueda = f"{mensajes_usuario_previos[-1]} {pregunta}"
+
+    fragmentos = buscar_fragmentos_relevantes(consulta_busqueda, indice, chunks)
     contexto = armar_contexto(fragmentos)
 
     mensajes = [{"role": "system", "content": PROMPT_SISTEMA}]
