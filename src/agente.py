@@ -36,14 +36,18 @@ Respondé de forma clara, amable y concisa, en español."""
 
 
 def cargar_indice():
-    """Carga el índice FAISS y los metadatos guardados por procesar_docs.py."""
+    """Carga el índice FAISS y los metadatos guardados por procesar_docs.py.
+    Si el índice no existe todavía (por ejemplo, en un deploy nuevo donde la
+    carpeta 'indice/' no se subió a GitHub), lo genera automáticamente antes
+    de cargarlo."""
     ruta_indice = os.path.join(CARPETA_INDICE, "indice.faiss")
     ruta_metadatos = os.path.join(CARPETA_INDICE, "metadatos.pkl")
 
     if not os.path.exists(ruta_indice) or not os.path.exists(ruta_metadatos):
-        raise FileNotFoundError(
-            "No se encontró el índice. Ejecutá primero 'python src/procesar_docs.py'."
-        )
+        import procesar_docs
+        chunks_nuevos = procesar_docs.cargar_documentos()
+        indice_nuevo, chunks_nuevos = procesar_docs.construir_indice(chunks_nuevos)
+        procesar_docs.guardar_indice(indice_nuevo, chunks_nuevos)
 
     indice = faiss.read_index(ruta_indice)
     with open(ruta_metadatos, "rb") as f:
