@@ -1,91 +1,166 @@
 # 🌙 Nyx — Agente de IA para Tienda Online
 
-Proyecto desarrollado para el **Challenge AlurAgente** de **Oracle Next Education**.
+> Agente de Inteligencia Artificial basado en **Retrieval-Augmented Generation (RAG)** para responder consultas sobre una tienda online utilizando una base de conocimiento propia.
 
-Nyx es un agente de inteligencia artificial que responde preguntas en lenguaje natural sobre una tienda online ficticia utilizando una base de conocimiento propia mediante la técnica **RAG (Retrieval-Augmented Generation)**.
+---
 
-![Demo de Nyx](assets/demo.gif)
+## 📷 Demo
+
+![Demo de Nyx](./assets/demo.png)
+
+---
+
+# 📑 Tabla de contenidos
+
+* [Descripción](#-descripción-del-proyecto)
+* [Características](#-características)
+* [Arquitectura](#-arquitectura)
+* [Tecnologías](#-tecnologías-utilizadas)
+* [Instalación](#-instalación)
+* [Ejecutar el proyecto](#-ejecutar-el-proyecto)
+* [Ejemplos de uso](#-ejemplos-de-uso)
+* [Memoria conversacional](#-memoria-conversacional)
+* [Estructura del proyecto](#-estructura-del-proyecto)
+* [Limitaciones](#-limitaciones)
+* [Mejoras futuras](#-mejoras-futuras)
+* [Enlaces](#-enlaces)
+* [Autora](#-autora)
 
 ---
 
 # 📋 Descripción del proyecto
 
-Nyx es un asistente virtual de atención al cliente que, antes de responder una consulta, busca información relevante dentro de los documentos de la empresa.
+Nyx es un asistente virtual desarrollado para el **Challenge AlurAgente** de **Oracle Next Education**.
 
-De esta forma puede responder utilizando información real y verificable, reduciendo las posibilidades de generar respuestas inventadas.
+Su objetivo es responder consultas en lenguaje natural sobre una tienda online ficticia utilizando una base de conocimiento propia, evitando generar respuestas inventadas.
 
-El agente cubre cuatro áreas de conocimiento:
+A diferencia de un chatbot tradicional, Nyx implementa la arquitectura **Retrieval-Augmented Generation (RAG)**, recuperando primero la información relevante desde documentos internos antes de generar una respuesta.
 
-* 🛒 **Catálogo de productos**
+Esto permite ofrecer respuestas:
 
-  * Nombres
-  * Categorías
-  * Precios
-  * Stock
-  * Descripciones
+* ✅ Basadas en documentos reales.
+* ✅ Más precisas.
+* ✅ Consistentes.
+* ✅ Explicables.
+* ✅ Con contexto conversacional.
 
-* 🚚 **Políticas de envío**
+---
 
-  * Zonas de cobertura
-  * Costos
-  * Tiempos de entrega
+# ✨ Características
 
-* 🔄 **Políticas de devoluciones**
-
-  * Plazos
-  * Garantías
-  * Reembolsos
-
-* ❓ **Preguntas frecuentes**
-
-  * Métodos de pago
-  * Cuotas
-  * Cancelaciones
-  * Atención al cliente
+* 🤖 Agente conversacional basado en IA.
+* 📚 Recuperación de información mediante RAG.
+* 🔎 Búsqueda semántica utilizando FAISS.
+* 🧠 Memoria conversacional para preguntas de seguimiento.
+* 📄 Consulta de documentos PDF, CSV y TXT.
+* 💬 Interfaz web desarrollada con Streamlit.
+* 🚫 Evita responder con información que no existe en la base documental.
 
 ---
 
 # 🏗️ Arquitectura
 
-El sistema funciona en dos etapas.
+El sistema trabaja en dos etapas.
 
-## 1. Preparación del índice (`procesar_docs.py`)
+## 1️⃣ Construcción del índice
+
+```
+Documentos
+
+      │
+
+      ▼
+
+División en Chunks
+
+      │
+
+      ▼
+
+Embeddings
+
+      │
+
+      ▼
+
+Índice FAISS
+```
 
 Durante esta etapa:
 
-* Se leen los documentos de la carpeta `documentos/`.
-* Se procesan archivos CSV, PDF y TXT.
-* Los documentos se dividen en fragmentos (*chunks*).
-* Cada fragmento se transforma en un *embedding* mediante OpenAI.
-* Los vectores se almacenan en un índice FAISS para búsquedas semánticas.
+* Se cargan los documentos.
+* Se dividen en fragmentos.
+* Cada fragmento se convierte en un embedding.
+* Los vectores se almacenan en FAISS.
 
 Este proceso solo debe ejecutarse cuando cambian los documentos.
 
 ---
 
-## 2. Consulta del usuario (`agente.py` + `app.py`)
+## 2️⃣ Consulta del usuario
 
-Cuando el usuario realiza una pregunta:
+```
+Usuario
 
-1. La consulta se convierte en un embedding.
+    │
+
+    ▼
+
+Pregunta
+
+    │
+
+    ▼
+
+Embedding
+
+    │
+
+    ▼
+
+FAISS
+
+    │
+
+    ▼
+
+Fragmentos relevantes
+
+    │
+
+    ▼
+
+Modelo LLM
+
+    │
+
+    ▼
+
+Respuesta
+```
+
+Cuando un usuario realiza una consulta:
+
+1. La pregunta se convierte en un embedding.
 2. FAISS recupera los fragmentos más relevantes.
-3. Dichos fragmentos se envían al modelo de lenguaje como contexto.
-4. El modelo genera una respuesta basada únicamente en esa información.
-5. El historial de conversación se mantiene para permitir preguntas de seguimiento.
+3. Dichos fragmentos forman el contexto enviado al modelo.
+4. El modelo genera una respuesta únicamente con la información recuperada.
+5. El historial de conversación permite responder preguntas relacionadas con consultas anteriores.
 
 ---
 
 # 🛠️ Tecnologías utilizadas
 
-| Componente         | Tecnología                        |
-| ------------------ | --------------------------------- |
-| Interfaz           | Streamlit                         |
-| Búsqueda vectorial | FAISS                             |
-| Embeddings         | OpenAI (`text-embedding-3-small`) |
-| Modelo LLM         | OpenAI (`gpt-4o-mini`)            |
-| Lectura de PDF     | pypdf                             |
-| Manejo de datos    | pandas                            |
-| Lenguaje           | Python 3                          |
+| Componente            | Tecnología             |
+| --------------------- | ---------------------- |
+| Lenguaje              | Python 3               |
+| Interfaz              | Streamlit              |
+| IA Generativa         | OpenAI                 |
+| Embeddings            | text-embedding-3-small |
+| Modelo de lenguaje    | GPT-4o Mini            |
+| Vector Store          | FAISS                  |
+| Lectura PDF           | pypdf                  |
+| Manipulación de datos | pandas                 |
 
 ---
 
@@ -94,42 +169,51 @@ Cuando el usuario realiza una pregunta:
 ## Requisitos
 
 * Python 3.10 o superior
-* API Key de OpenAI con crédito disponible
+* API Key de OpenAI
 
-> **Nota:** La API de OpenAI no es gratuita. Tanto los embeddings como las respuestas consumen crédito.
+---
 
-## 1. Clonar el repositorio
+## Clonar el repositorio
 
 ```bash
 git clone https://github.com/aradmrzzz/nyx-agente.git
+
 cd nyx-agente
 ```
 
-## 2. Crear un entorno virtual
+---
 
-```bash
-python -m venv venv
-```
+## Crear entorno virtual
 
 ### Windows
 
 ```powershell
+python -m venv venv
+
 venv\Scripts\Activate.ps1
 ```
 
 ### Linux / macOS
 
 ```bash
+python -m venv venv
+
 source venv/bin/activate
 ```
 
-## 3. Instalar dependencias
+---
+
+## Instalar dependencias
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 4. Generar el índice
+---
+
+# 🚀 Ejecutar el proyecto
+
+## Construir el índice
 
 ```bash
 python src/procesar_docs.py
@@ -137,7 +221,9 @@ python src/procesar_docs.py
 
 Este paso solo es necesario la primera vez o cuando cambien los documentos.
 
-## 5. Ejecutar la aplicación
+---
+
+## Ejecutar la aplicación
 
 ```bash
 streamlit run src/app.py
@@ -153,7 +239,7 @@ http://localhost:8501
 
 # 💬 Ejemplos de uso
 
-### Consulta de producto
+### Consulta de productos
 
 **Usuario**
 
@@ -169,11 +255,11 @@ http://localhost:8501
 
 **Usuario**
 
-> ¿Hacen envíos a Ciudad del Este?
+> ¿Realizan envíos a Ciudad del Este?
 
 **Nyx**
 
-> Sí. Los envíos a Ciudad del Este tienen un tiempo estimado de **24 a 48 horas hábiles.**
+> Sí. El tiempo estimado de entrega es de **24 a 48 horas hábiles.**
 
 ---
 
@@ -185,7 +271,7 @@ http://localhost:8501
 
 **Nyx**
 
-> Tenés **10 días corridos** desde la recepción del producto para solicitar un cambio o devolución.
+> Disponés de **10 días corridos** desde la recepción del producto.
 
 ---
 
@@ -197,11 +283,11 @@ http://localhost:8501
 
 **Nyx**
 
-> Sí. Ofrecemos hasta **6 cuotas sin interés** con tarjetas de bancos adheridos para compras superiores a **300.000 Gs.**
+> Sí. Se ofrecen hasta **6 cuotas sin interés** con tarjetas adheridas para compras superiores a **300.000 Gs.**
 
 ---
 
-## Memoria conversacional
+# 🧠 Memoria conversacional
 
 **Usuario**
 
@@ -217,9 +303,13 @@ http://localhost:8501
 
 **Nyx**
 
-> No dispongo de información sobre otros colores en la documentación disponible.
+> No encontré información sobre otros colores en los documentos disponibles.
 
-Este ejemplo demuestra que Nyx mantiene el contexto de la conversación y evita generar información que no se encuentra en la base de conocimiento.
+Este ejemplo demuestra que el agente:
+
+* conserva el contexto de la conversación,
+* interpreta correctamente preguntas de seguimiento,
+* evita inventar información inexistente.
 
 ---
 
@@ -228,11 +318,9 @@ Este ejemplo demuestra que Nyx mantiene el contexto de la conversación y evita 
 ```text
 nyx-agente/
 │
-├── .streamlit/
-│   └── config.toml
-│
 ├── assets/
-│   └── logo.jpg
+│   ├── logo.jpg
+│   └── demo.png
 │
 ├── documentos/
 │   ├── catalogo_productos.csv
@@ -243,26 +331,30 @@ nyx-agente/
 ├── indice/
 │
 ├── src/
-│   ├── procesar_docs.py
 │   ├── agente.py
-│   └── app.py
+│   ├── app.py
+│   └── procesar_docs.py
 │
-├── .gitignore
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
-
----
 
 # 🔗 Enlaces
 
-* **Repositorio:** https://github.com/aradmrzzz/nyx-agente
-* **Demo en vivo:** https://nyx-agente.streamlit.app
+**Repositorio**
+
+https://github.com/aradmrzzz/nyx-agente
+
+**Demo**
+
+https://nyx-agente.streamlit.app
 
 ---
 
-## 👩‍💻 Autora
+# 👩‍💻 Autora
 
 **Arami De Amoriza**
 
-Proyecto desarrollado como parte del **Challenge AlurAgente** de **Oracle Next Education**.
+Proyecto desarrollado como parte del **Challenge AlurAgente** del programa **Oracle Next Education**.
+
