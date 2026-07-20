@@ -21,8 +21,6 @@
 * [Ejemplos de uso](#-ejemplos-de-uso)
 * [Memoria conversacional](#-memoria-conversacional)
 * [Estructura del proyecto](#-estructura-del-proyecto)
-* [Limitaciones](#-limitaciones)
-* [Mejoras futuras](#-mejoras-futuras)
 * [Enlaces](#-enlaces)
 * [Autora](#-autora)
 
