@@ -1,7 +1,5 @@
 🌙 Nyx — Agente de IA para Tienda Online
 
-Mostrar imagen Mostrar imagen Mostrar imagen Mostrar imagen Mostrar imagen
-
 Proyecto desarrollado para el Challenge AlurAgente (Oracle Next Education). Nyx es un agente de inteligencia artificial que responde preguntas en lenguaje natural sobre una tienda online ficticia, utilizando información de una base de conocimiento propia (catálogo de productos, políticas de envío, devoluciones y preguntas frecuentes).
 
 ![Demo de Nyx](assets/demo.png)
